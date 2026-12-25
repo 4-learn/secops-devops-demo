@@ -1,7 +1,7 @@
 # Blue-Green：兩個 Deployment 同時在跑，Service 的 selector 決定流量給誰
 apiVersion: apps/v1
 kind: Deployment
-metadata: {name: kev-api-blue}
+metadata: {name: kev-api-blue, labels: {app: kev-api-bg}}
 spec:
   replicas: 2
   selector: {matchLabels: {app: kev-api-bg, color: blue}}
@@ -13,7 +13,7 @@ spec:
 ---
 apiVersion: apps/v1
 kind: Deployment
-metadata: {name: kev-api-green}
+metadata: {name: kev-api-green, labels: {app: kev-api-bg}}
 spec:
   replicas: 2
   selector: {matchLabels: {app: kev-api-bg, color: green}}

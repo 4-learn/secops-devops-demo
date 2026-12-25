@@ -4,7 +4,7 @@
 sed "s#OLD_IMAGE#${OLD:?}#; s#NEW_IMAGE#${NEW:?}#" bluegreen.yaml | kubectl apply -f - >/dev/null
 kubectl rollout status deploy/kev-api-blue deploy/kev-api-green --timeout=180s >/dev/null 2>&1
 kubectl wait --for=condition=available deploy/kev-api-blue deploy/kev-api-green --timeout=180s >/dev/null
-q() { kubectl run q$RANDOM --rm -i --restart=Never --image=curlimages/curl -- sh -c 'for i in 1 2 3 4 5 6; do curl -s http://kev-api-bg/version; echo; done' 2>/dev/null | grep version | sort | uniq -c; }
+q() { kubectl run q$RANDOM --rm -i --restart=Never --image=curlimages/curl -- sh -c 'for i in 1 2 3 4 5 6; do curl -s http://kev-api-bg/version; echo; done' 2>/dev/null | grep -o '"version":"sha-[0-9a-f]*"' | sort | uniq -c; }
 run kubectl get deploy -l app=kev-api-bg
 echo "# 切換前（Service → blue）"; q; echo
 run "kubectl patch svc kev-api-bg -p '{\"spec\":{\"selector\":{\"color\":\"green\"}}}'"

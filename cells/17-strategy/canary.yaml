@@ -1,0 +1,31 @@
+# Canary：stable 3 份、canary 1 份，同一個 Service（selector 只看 app）→ 約 1/4 流量給新版
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kev-api-stable, labels: {app: kev-api-cn}}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: kev-api-cn, track: stable}}
+  template:
+    metadata: {labels: {app: kev-api-cn, track: stable}}
+    spec:
+      containers:
+        - {name: kev-api, image: OLD_IMAGE, readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 3}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kev-api-canary, labels: {app: kev-api-cn}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: kev-api-cn, track: canary}}
+  template:
+    metadata: {labels: {app: kev-api-cn, track: canary}}
+    spec:
+      containers:
+        - {name: kev-api, image: NEW_IMAGE, readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 3}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: kev-api-cn}
+spec:
+  selector: {app: kev-api-cn}
+  ports: [{port: 80, targetPort: 8000}]
