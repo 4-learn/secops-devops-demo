@@ -1,0 +1,8 @@
+開 PR
+CI 跑 pytest
+build image
+merge 到 main
+Trivy 掃描
+推 GHCR
+改 config repo 的 tag
+ArgoCD sync

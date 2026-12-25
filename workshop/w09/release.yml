@@ -1,0 +1,10 @@
+# Workshop 09｜repo 的 Secrets 裡設的名字是 CONFIG_REPO_TOKEN，這個 workflow 卻拿到空字串（只壞一個地方）
+name: Release
+on: [workflow_dispatch]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.CONFIG_TOKEN }}
+        run: test -n "$GH_TOKEN" && echo "有拿到 token" || echo "token 是空的"

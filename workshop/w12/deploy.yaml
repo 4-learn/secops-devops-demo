@@ -1,0 +1,13 @@
+# Workshop 12｜Pod 一直起不來（只壞一個地方）
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: w12}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: w12}}
+  template:
+    metadata: {labels: {app: w12}}
+    spec:
+      containers:
+        - name: kev-api
+          image: ghcr.io/4-learn/kev-api:sha-8f8e6d

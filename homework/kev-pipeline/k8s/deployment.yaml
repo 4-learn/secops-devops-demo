@@ -1,0 +1,17 @@
+# 作業 TODO 3（第 12、17 格）：
+#   - 加 readinessProbe：GET /health、port 8000
+#   - 加 resources：requests cpu 50m／memory 64Mi，limits cpu 250m／memory 128Mi
+#   過關：check.sh 在 kind 套用這份 manifest，2 個 Pod 都 READY，而且 resources 有設
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kev-hw}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: kev-hw}}
+  template:
+    metadata: {labels: {app: kev-hw}}
+    spec:
+      containers:
+        - name: kev-api
+          image: ghcr.io/4-learn/kev-api:sha-a1bf7ea
+          ports: [{containerPort: 8000}]

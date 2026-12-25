@@ -1,0 +1,16 @@
+# 作業 TODO 1（第 6、8 格）：
+#   - 每個 pull_request 和 push 到 main 都要跑
+#   - 裝 requirements-dev.txt，跑 pytest，覆蓋率低於 90% 就失敗（--cov=app --cov-fail-under=90）
+#   過關：check.sh 讀這個檔，觸發條件、pytest 指令、覆蓋率門檻都對；而且門檻真的會擋（不能加 || true）
+name: CI
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-dev.txt

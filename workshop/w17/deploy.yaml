@@ -1,0 +1,16 @@
+# Workshop 17｜換版卡住：新 Pod 一直 0/1 READY，rollout 永遠不會完成（只壞一個地方）
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: w17}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: w17}}
+  template:
+    metadata: {labels: {app: w17}}
+    spec:
+      containers:
+        - name: kev-api
+          image: ghcr.io/4-learn/kev-api:sha-a1bf7ea
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8000}
+            periodSeconds: 3

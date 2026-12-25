@@ -1,0 +1,21 @@
+{
+ "Results": [
+  {
+   "Target": "python-pkg",
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2026-48710",
+     "PkgName": "starlette",
+     "InstalledVersion": "0.41.3",
+     "Severity": "HIGH"
+    },
+    {
+     "VulnerabilityID": "CVE-2099-0001",
+     "PkgName": "libfoo",
+     "InstalledVersion": "1.0",
+     "Severity": "LOW"
+    }
+   ]
+  }
+ ]
+}
