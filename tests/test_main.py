@@ -35,3 +35,8 @@ def test_unknown_vendor_404():
 def test_single_vuln():
     d = client.get("/vulns/cve-2024-23897").json()
     assert d["vendorProject"] == "Jenkins"
+
+
+def test_version_has_snapshot():
+    d = client.get("/version").json()
+    assert d["kev_snapshot"] == "2026.12.23"

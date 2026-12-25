@@ -1,0 +1,31 @@
+# Blue-Green：兩個 Deployment 同時在跑，Service 的 selector 決定流量給誰
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kev-api-blue}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: kev-api-bg, color: blue}}
+  template:
+    metadata: {labels: {app: kev-api-bg, color: blue}}
+    spec:
+      containers:
+        - {name: kev-api, image: OLD_IMAGE, readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 3}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kev-api-green}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: kev-api-bg, color: green}}
+  template:
+    metadata: {labels: {app: kev-api-bg, color: green}}
+    spec:
+      containers:
+        - {name: kev-api, image: NEW_IMAGE, readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 3}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: kev-api-bg}
+spec:
+  selector: {app: kev-api-bg, color: blue}
+  ports: [{port: 80, targetPort: 8000}]

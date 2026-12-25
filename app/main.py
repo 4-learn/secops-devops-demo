@@ -26,7 +26,7 @@ def health():
 
 @app.get("/version")
 def version():
-    return {"version": VERSION}
+    return {"version": VERSION, "kev_snapshot": DATA["source"]["catalogVersion"]}
 
 
 @app.get("/vendors")
