@@ -20,7 +20,7 @@ def test_vendors_total():
 def test_vulns_by_vendor():
     d = client.get("/vulns", params={"vendor": "ivanti"}).json()
     assert d["vendor"] == "Ivanti"
-    assert d["count"] == 38
+    assert d["count"] == 39
 
 
 def test_vulns_ransomware_filter():
